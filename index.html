@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Offside Alert | Login checker for soccer clubs</title>
+<meta name="description" content="Offside Alert checks login records for suspicious activity. Made for soccer clubs of any level.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0a1730;--panel:#11223f;--line:#2b4268;--text:#edf3fb;--muted:#aebdd6;--green:#4fd18b;--hit:#1c4a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:var(--text);font:1.05rem/1.6 Barlow,system-ui,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0 0 .75rem}
+h1{font-size:clamp(3rem,11vw,6rem)}
+h2{font-size:2.1rem}
+h3{font-size:1.35rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);text-decoration:none}
+header{position:relative;overflow:hidden;border-bottom:4px solid var(--text)}
+header::after{content:"";position:absolute;left:50%;bottom:-9rem;width:18rem;height:18rem;margin-left:-9rem;border:3px solid var(--line);border-radius:50%}
+.hero{position:relative;z-index:1;text-align:center;padding:4rem 1.25rem 10rem}
+.hero p{margin:0 auto 1.5rem;color:var(--muted);font-size:1.25rem}
+.btn{display:inline-block;background:var(--green);color:var(--navy);font-weight:600;padding:.75rem 1.5rem;border-radius:6px;text-decoration:none;border:0}
+section{padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.75rem;margin-bottom:1.5rem}
+.alerts button{font:inherit;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:6px;padding:.9rem 1rem;cursor:pointer}
+.alerts button[aria-pressed="true"]{background:var(--hit);border-color:var(--green)}
+.alerts strong{display:block}
+.alerts span{color:var(--muted);font-size:.95rem}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+table{width:100%;border-collapse:collapse;min-width:38rem;font-size:.95rem}
+caption{text-align:left;padding:.75rem 1rem;color:var(--muted)}
+th,td{text-align:left;padding:.55rem 1rem;border-top:1px solid var(--line);white-space:nowrap}
+tr.hit{background:var(--hit)}
+.fail{font-weight:600;color:#ffd27a}
+ol{padding-left:1.25rem;max-width:68ch}
+li{margin-bottom:.6rem}
+.scope{border:2px solid var(--green);border-radius:6px;padding:1.5rem}
+footer{padding:2rem 0;color:var(--muted)}
+textarea,input{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem;max-width:100%}
+textarea{display:block;width:100%;font:.9rem/1.5 ui-monospace,monospace;margin-bottom:1rem}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--text)}
+.opts{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+.opts input{display:block}
+button.btn{font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--green);border:2px solid var(--green)}
+code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header id="home">
+  <nav class="wrap" aria-label="Page sections">
+    <a href="#about">About</a><a href="#check">Checker</a><a href="#how">How it works</a><a href="#scope">Important</a>
+  </nav>
+  <div class="wrap hero">
+    <h1>Offside Alert</h1>
+    <p>Catch the logins that are out of line. A free login checker for soccer clubs, from grassroots to professional.</p>
+    <a class="btn" href="#check">Check login records</a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="about">
+    <h2>About</h2>
+    <p>Offside Alert reviews login records and flags possible account security issues.</p>
+    <p>It is designed for soccer clubs of any level, where coaches, staff and volunteers sign in to accounts such as email, ticketing or team management. If a service lets you export its sign-in history, arrange it into the columns below and check it here. An alert is a prompt to investigate, not proof that an account was compromised.</p>
+  </section>
+
+  <section id="check">
+    <h2>Check login records</h2>
+    <p>Choose a CSV file, paste records, or load the fictional sample. Your records are checked in your browser and are not uploaded or saved.</p>
+    <p>For away matches and travel, add those cities to your usual locations before checking.</p>
+    <p>Columns: <code>time,account,location,ip,result</code>. Write time as YYYY-MM-DD HH:MM:SS and result as success or failed. Use one time zone, and no commas inside values.</p>
+    <p><label>CSV file <input type="file" id="file" accept=".csv,text/csv"></label></p>
+    <label for="csv">Login records</label>
+    <textarea id="csv" rows="9" spellcheck="false"></textarea>
+    <div class="opts">
+      <label>Usual locations (comma separated)<input id="places" type="text"></label>
+      <label>Failures that trigger an alert<input id="count" type="number" min="2" value="3"></label>
+      <label>Within minutes<input id="mins" type="number" min="1" value="5"></label>
+    </div>
+    <p><button type="button" class="btn" id="run">Check records</button> <button type="button" class="btn alt" id="sample">Load sample</button></p>
+    <p id="status" role="status"></p>
+    <div class="alerts" id="alerts"></div>
+    <div class="scroll" id="results" tabindex="0" role="region" aria-label="Checked login events" hidden>
+      <table><thead><tr><th scope="col">Time</th><th scope="col">Account</th><th scope="col">Location</th><th scope="col">IP address</th><th scope="col">Result</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Read the records.</strong> The page loads login events from your CSV file or pasted text: time, account, location, IP address and result.</li>
+      <li><strong>Check each account’s activity.</strong> Events are reviewed in time order against simple rules.</li>
+      <li><strong>Create alerts.</strong> A matching rule produces an alert that says which account to review and why.</li>
+    </ol>
+    <h3>Default rules</h3>
+    <ul>
+      <li>Repeated failures: 3 or more failed logins for one account within 5 minutes (you can change both numbers).</li>
+      <li>Success after failures: a successful login within the same window.</li>
+      <li>Unfamiliar location: a successful login from a place not in your usual locations list.</li>
+      <li>Unusual time: a successful login from midnight up to 05:00.</li>
+    </ul>
+  </section>
+
+  <section id="scope">
+    <div class="scope">
+      <h2>Before you use it</h2>
+      <p>The sample data is fictional, and no club has endorsed or partnered with this project. The checker only reviews records you give it; it does not connect to or monitor any account. It is not a security product, so do not rely on it to protect accounts. Only check records you have permission to use.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Offside Alert, a login checker for soccer clubs. <a href="#home">Back to top</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const SAMPLE=['time,account,location,ip,result','2026-03-14 02:47:19,tickets04,Harborfield,192.0.2.44,success','2026-03-14 09:12:05,coach01,Harborfield,192.0.2.10,failed','2026-03-14 09:12:41,coach01,Harborfield,192.0.2.10,failed','2026-03-14 09:13:10,coach01,Harborfield,192.0.2.10,failed','2026-03-14 09:14:02,coach01,Harborfield,192.0.2.10,success','2026-03-14 11:05:33,physio02,Harborfield,192.0.2.27,success','2026-03-14 13:30:48,analyst03,Port Alder,203.0.113.8,success'].join('\n');
+function parse(text){
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(l=>l.trim());
+  const cells=l=>l.split(',').map(c=>c.trim().replace(/^"(.*)"$/,'$1'));
+  const head=cells(lines[0]||'').map(h=>h.toLowerCase());
+  const cols=['time','account','location','ip','result'];
+  if(!cols.every(c=>head.includes(c)))throw Error('The first line must name these columns: '+cols.join(', ')+'.');
+  if(lines.length<2)throw Error('Add at least one record below the column names.');
+  if(lines.length>5001)throw Error('Use 5,000 records or fewer.');
+  return lines.slice(1).map((l,i)=>{
+    const c=cells(l),r={};cols.forEach(k=>r[k]=c[head.indexOf(k)]||'');
+    const m=r.time.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?$/);
+    r.result=r.result.toLowerCase();
+    if(!m||!r.account||!['success','failed'].includes(r.result))throw Error('Check record '+(i+1)+': it needs a valid time, an account, and success or failed.');
+    r.t=Date.UTC(m[1],m[2]-1,m[3],m[4],m[5],m[6]||0);r.hour=+m[4];
+    return r;
+  }).sort((a,b)=>a.t-b.t);
+}
+function clear(){$('alerts').replaceChildren();$('rows').replaceChildren();$('results').hidden=true;$('status').textContent='';}
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e;}
+function run(){
+  clear();
+  let events;
+  try{events=parse($('csv').value);}catch(e){$('status').textContent=e.message;return;}
+  const n=Math.max(2,+$('count').value||3),win=(+$('mins').value||5)*60000;
+  const places=$('places').value.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const fails=new Map(),alerted=new Set(),alerts=[];
+  const flag=(title,why,rows)=>alerts.push({title,why,rows});
+  events.forEach(e=>{
+    const recent=(fails.get(e.account)||[]).filter(f=>e.t-f.t<=win);
+    if(e.result==='failed'){
+      recent.push(e);fails.set(e.account,recent);
+      if(recent.length<n)alerted.delete(e.account);
+      else if(!alerted.has(e.account)){alerted.add(e.account);flag('Repeated failed logins',e.account+' had '+n+' failures by '+e.time+'.',recent.slice());}
+    }else{
+      if(recent.length>=n)flag('Success after failures',e.account+' signed in at '+e.time+' after repeated failures.',[...recent,e]);
+      fails.delete(e.account);alerted.delete(e.account);
+      if(places.length&&!places.includes(e.location.toLowerCase()))flag('Unfamiliar location',e.account+' signed in from '+(e.location||'an unknown location')+' at '+e.time+'.',[e]);
+      if(e.hour<5)flag('Unusual sign-in time',e.account+' signed in at '+e.time+'.',[e]);
+    }
+  });
+  events.forEach(e=>{e.tr=add($('rows'),'tr','');['time','account','location','ip','result'].forEach(k=>{const td=add(e.tr,'td',e[k]);if(e[k]==='failed')td.className='fail';});});
+  alerts.forEach(a=>{
+    const b=add($('alerts'),'button','');b.type='button';b.setAttribute('aria-pressed','false');
+    add(b,'strong',a.title);add(b,'span',a.why);
+    b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';
+      $('alerts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b&&on)));
+      events.forEach(e=>e.tr.classList.toggle('hit',on&&a.rows.includes(e)));};
+  });
+  $('results').hidden=false;
+  $('status').textContent=events.length+' records checked. '+(alerts.length?'Alerts: '+alerts.length+'. Select one to highlight its records.':'No alerts from these rules. That does not mean the accounts are safe.')+(places.length?'':' Location check skipped: no usual locations entered.');
+}
+$('run').onclick=run;
+$('sample').onclick=()=>{$('csv').value=SAMPLE;$('places').value='Harborfield';$('count').value=3;$('mins').value=5;run();};
+['csv','places','count','mins'].forEach(i=>$(i).addEventListener('input',clear));
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;clear();if(f.size>1e6){$('status').textContent='Choose a file under 1 MB.';return;}$('csv').value=await f.text();$('places').value='';run();e.target.value='';};
+</script>
+</body>
+</html>
